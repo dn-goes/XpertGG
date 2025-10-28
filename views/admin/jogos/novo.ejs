@@ -1,0 +1,240 @@
+<%- include("partials/header.ejs") %>
+
+<style>
+    body {
+        background: linear-gradient(rgba(30, 30, 47, 0), rgba(37, 37, 66, 0.542)),
+            url('https://i.pinimg.com/736x/97/4f/ed/974fed3a66985a99fbb6f16f73c5f193.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+    }
+
+    .container {
+        margin-top: 30px;
+        max-width: 800px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff5050;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 30px;
+    }
+
+    .form-container {
+        background: linear-gradient(rgba(30, 30, 47, 0.7), rgba(37, 37, 66, 0.8));
+        border-radius: 12px;
+        box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+        padding: 30px;
+        margin-bottom: 50px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cceaff;
+        font-weight: bold;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #ffcc00;
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .btn-submit {
+        background-color: #ffcc00;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: background 0.3s ease-in-out, transform 0.2s;
+        text-transform: uppercase;
+        color: #333;
+        font-size: 16px;
+        cursor: pointer;
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .btn-submit:hover {
+        background-color: #ff7f50;
+        transform: scale(1.02);
+    }
+
+    .btn-back {
+        background-color: #555;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: background 0.3s ease-in-out, transform 0.2s;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    .btn-back:hover {
+        background-color: #333;
+        transform: scale(1.05);
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+
+    .preview-image {
+        max-width: 200px;
+        max-height: 200px;
+        margin-top: 10px;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .platform-checkboxes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .platform-checkbox {
+        display: flex;
+        align-items: center;
+    }
+
+    .platform-checkbox input {
+        margin-right: 5px;
+    }
+</style>
+
+<body>
+    <%- include("partials/navbar.ejs") %>
+
+    <div class="container">
+        <h1>Adicionar Novo Jogo</h1>
+        
+        <div class="form-container">
+            <form action="/jogos" method="POST" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome do Jogo</label>
+                        <input type="text" class="form-control" id="nome" name="nome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preco">Preço (R$)</label>
+                        <input type="number" class="form-control" id="preco" name="preco" step="0.01" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea class="form-control" id="descricao" name="descricao" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="genero">Gênero</label>
+                        <select class="form-control" id="genero" name="genero" required>
+                            <option value="">Selecione um gênero</option>
+                            <option value="Ação">Ação</option>
+                            <option value="Battle-Royale">Battle Royale</option>
+                            <option value="SandBox">SandBox</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="RPG">RPG</option>
+                            <option value="Multiplayer">Multiplayer</option>
+                            <option value="Estratégia">Estratégia</option>
+                            <option value="Esporte">Esporte</option>
+                            <option value="Corrida">Corrida</option>
+                            <option value="FPS">FPS</option>
+                            <option value="MMO">MMO</option>
+                            <option value="Simulação">Simulação</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Indie">Indie</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="desenvolvedor">Desenvolvedor</label>
+                        <input type="text" class="form-control" id="desenvolvedor" name="desenvolvedor" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Plataformas</label>
+                    <div class="platform-checkboxes">
+                        <label class="platform-checkbox">
+                            <input type="checkbox" name="plataformas" value="PC"> PC
+                        </label>
+                        <label class="platform-checkbox">
+                            <input type="checkbox" name="plataformas" value="PlayStation"> PlayStation
+                        </label>
+                        <label class="platform-checkbox">
+                            <input type="checkbox" name="plataformas" value="Xbox"> Xbox
+                        </label>
+                        <label class="platform-checkbox">
+                            <input type="checkbox" name="plataformas" value="Nintendo"> Nintendo
+                        </label>
+                        <label class="platform-checkbox">
+                            <input type="checkbox" name="plataformas" value="Mobile"> Mobile
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imagem">URL da Imagem</label>
+                    <input type="url" class="form-control" id="imagem" name="imagem" required>
+                    <img id="imagemPreview" class="preview-image" alt="Pré-visualização da imagem">
+                </div>
+                
+                <button type="submit" class="btn-submit">Adicionar Jogo</button>
+            </form>
+            
+            <a href="/catalogo" class="btn-back">Voltar para o Catálogo</a>
+        </div>
+    </div>
+
+    <script>
+        // Pré-visualização da imagem
+        document.getElementById('imagem').addEventListener('input', function() {
+            const preview = document.getElementById('imagemPreview');
+            if (this.value) {
+                preview.src = this.value;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+    </script>
+
+    <%- include("partials/footer.ejs") %>
+</body>

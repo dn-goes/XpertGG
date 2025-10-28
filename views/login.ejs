@@ -1,0 +1,184 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="card-header">
+            <h1>Login</h1>
+        </div>
+        
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-control" 
+                    required
+                    placeholder="Digite seu e-mail"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha:</label>
+                <input 
+                    type="password" 
+                    id="senha" 
+                    name="senha" 
+                    class="form-control" 
+                    required
+                    placeholder="Digite sua senha"
+                >
+            </div>
+            
+            <button type="submit" class="btn-login">Entrar</button>
+            
+            <div class="login-links">
+                <a href="/cadastro">Criar uma conta</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
+
+<style>
+    /* Base Styles */
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(rgba(30, 30, 47, 0), rgba(37, 37, 66, 0.8)),
+                    url('https://i.pinimg.com/736x/97/4f/ed/974fed3a66985a99fbb6f16f73c5f193.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .login-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    /* Card Styles */
+    .login-card {
+        background: rgba(25, 25, 45, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        width: 100%;
+        max-width: 450px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Header Styles */
+    .card-header {
+        background: linear-gradient(135deg, #ff5050 0%, #ff7f50 100%);
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-header h1 {
+        margin: 0;
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    /* Form Styles */
+    form {
+        padding: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.8rem;
+        color: #cceaff;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        background: rgba(40, 40, 60, 0.8);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        padding: 12px 15px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        background: rgba(50, 50, 70, 0.9);
+        border-color: #ff7f50;
+        box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.3);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+    }
+
+    /* Button Styles */
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #ffcc00 0%, #ffaa00 100%);
+        border: none;
+        color: #333;
+        font-weight: 600;
+        padding: 14px;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+        margin-top: 0.5rem;
+        cursor: pointer;
+    }
+
+    .btn-login:hover {
+        background: linear-gradient(135deg, #ffaa00 0%, #ff7f50 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 127, 80, 0.4);
+    }
+
+    /* Links Styles */
+    .login-links {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .login-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .login-links a:hover {
+        color: #ff7f50;
+        text-decoration: underline;
+    }
+</style>

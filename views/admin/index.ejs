@@ -1,0 +1,25 @@
+<%- include ("../../partials/header.ejs") %>
+<%- include ("../../partials/navbar.ejs") %>
+
+<div class="container">
+    <hr>
+    <h2>|| Page Admin ||</h2>
+    <br> <br>
+
+    <a class="btn btn-success" href="/admin/jogos/new">Criar novos Jogos</a>
+    <a class="btn btn-success" href="/admin/cadastro/new">Criar novos Cadastros</a>
+    <a class="btn btn-success" href="/admin/usuario/new">Criar novos Usuarios</a>
+    <hr>
+
+</div>
+
+<%- include ("../../partials/footer.ejs") %>
+<script>
+    function confirmarDelecao(event, form) {
+        event.preventDefault();
+        var decision = confirm("Você quer deletar esta categoria?")
+        if(decision) {
+            form.submit();
+        }
+    }
+</script>

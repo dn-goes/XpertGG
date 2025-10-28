@@ -1,0 +1,22 @@
+<%- include ("../../partials/header.ejs") %>
+<%- include ("../../partials/navbar.ejs") %>
+
+    <div class="container">
+        <hr>
+        <div class="card">
+            <div class="card-header">
+                <h2>Edição de Usuários</h2>
+            </div>
+            <div class="card-body"></div>
+            <form method="POST" action="/usuarios/update">
+                <input class="form-control" type="text" name="nome" placeholder="Defina o Nome de Usuário" value="<%= category.nome %>"> <br>
+                <input class="form-control" type="text" name="email" placeholder="Defina o E-mail de Usuário" value="<%= category.email %>"> <br>
+                <input class="form-control" type="text" name="icon" placeholder="Defina o Icon de Usuário" value="<%= category.icon %>"> <br>
+                <input class="form-control" type="text" name="senha" placeholder="Defina a Senha de Usuário" value="<%= category.senha %>"> <br>
+                <input type="hidden" name="id" value="<%= usuario.id %>">
+                <button class="btn btn-success">Atualizar</button>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include ("../../partials/footer.ejs") %>

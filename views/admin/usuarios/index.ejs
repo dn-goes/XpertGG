@@ -1,0 +1,53 @@
+<%- include ("../../partials/header.ejs") %>
+<%- include ("../../partials/navbar.ejs") %>
+
+<div class="container">
+    <hr>
+    <h2> Usuarios || Page Admin </h2> 
+    <a class="btn btn-success" href="/admin/usuarios/new">Criar novos Jogos</a>
+    <hr>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Icon</th>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Bio</th>
+                <th>Jogo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% usuarios.forEach(usuario => { %>
+                <tr>
+                    <td><%= usuario.icon %></td>
+                    <td><%= usuario.nome %></td>
+                    <td><%= usuario.id %></td>
+                    <td><%= usuario.email %></td>
+                    <td><%= usuario.bio %></td>
+                    <td><%= usuario.jogo %></td>
+                    <td>
+                        
+                        <a href="/admin/usuarios/editar/<%= usuario.id %>" class="btn btn-warning btn-sm">Editar</a>
+
+                        <form method="POST" action="/usuarios/delete" style="display:inline">
+                            <input type="hidden" name="id" value="<%= usuario.id %>">
+                            <button class="btn btn-danger">Deletar</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include ("../../partials/footer.ejs") %>
+<script>
+    function confirmarDelecao(event, form) {
+        event.preventDefault();
+        var decision = confirm("Você quer deletar esta categoria?")
+        if(decision) {
+            form.submit();
+        }
+    }
+</script>
