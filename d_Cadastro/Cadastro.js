@@ -26,7 +26,7 @@ const Cadastro = connection.define('cadastros', {
 
 });
 
-Cadastro.sync({ force: false }) // Não recriar a tabela se ela já existir
+Cadastro.sync({ force: true }) // Não recriar a tabela se ela já existir
     .then(() => {
         console.log('Tabela "cadastros" verificada com sucesso!');
     })

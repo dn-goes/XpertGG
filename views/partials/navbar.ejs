@@ -2,135 +2,97 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Navbar Gamer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPertGG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
-        /* Estilização da navbar */
-        .navbar-custom {
-            background: linear-gradient(90deg, #222, #333); /* Degradê escuro */
-            padding: 10px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        /* Logo */
-        .navbar-brand img {
-            width: 80px;
-        }
-
-        /* Barra de pesquisa */
-        .search-bar {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            padding: 8px 12px;
-            border-radius: 20px;
-            color: white;
-            width: 250px;
-            outline: none;
-        }
-
-        .search-bar::placeholder {
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        /* Ícones das plataformas */
-        .platform-icons i {
-            color: white;
-            font-size: 20px;
-            margin: 0 8px;
-            cursor: pointer;
-        }
-
-        /* Avatar do usuário */
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            font-weight: bold;
-        }
-
-        .user-profile a {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            border: 2px solid white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .user-profile img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        /* Menu principal */
-        .topnav {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .topnav a {
-            color: #f2f2f2;
-            text-decoration: none;
-            font-size: 17px;
-            padding: 8px 12px;
-            transition: 0.3s;
-        }
-
-        .topnav a:hover {
-            background-color: #ddd;
-            color: black;
-            border-radius: 5px;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .navbar-neon-gradient { background-image: linear-gradient(to right, #111827 0%, #1f2937 50%, #111827 100%); box-shadow: 0 4px 15px rgba(0,255,255,0.08); }
+        .nav-link-hover:hover { color: #00FFFF; text-shadow: 0 0 8px rgba(0,255,255,0.45); }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-custom">
-    <!-- Logo -->
-    <a class="navbar-brand" href="/">
-        <img src="/image/logo.png" alt="Logo G9">
-    </a>
+<nav class="navbar-neon-gradient sticky top-0 z-50">
+  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <div class="flex items-center">
+        <a href="/" class="flex-shrink-0 text-3xl font-extrabold tracking-wider text-neon-blue nav-link-hover">
+          XPert<span class="text-white">GG</span>
+        </a>
+      </div>
 
-    <!-- Barra de pesquisa -->
-    <input type="text" class="search-bar" placeholder="Pesquise seu jogo...">
-
-    <!-- Ícones das plataformas -->
-    <div class="platform-icons d-none d-lg-flex">
-        <i class="fa-brands fa-xbox"></i>
-        <i class="fa-brands fa-playstation"></i>
-        <i class="fa-solid fa-desktop"></i>
-    </div>
-
-    <!-- Perfil do usuário -->
-    <div class="user-profile">
-        <% if (usuario) { %>
-            <a href="/usuario">
-                <img src="<%= usuario.icon %>" alt="Usuário">
-            </a>
-            <span><%= usuario.nome %></span>
-        <% } else { %>
-            <a href="/login">
-                <img src="/image/default.png" alt="Visitante">
-            </a>
-            <span>Visitante</span>
+      <div class="hidden md:flex md:ml-10 md:space-x-8 items-center">
+        <a href="/jogos" class="text-gray-300 hover:text-neon-blue nav-link-hover px-3 py-2 text-sm font-medium rounded-lg">Catálogo</a>
+        <a href="/cadastro" class="text-gray-300 hover:text-neon-blue nav-link-hover px-3 py-2 text-sm font-medium rounded-lg">Cadastre-se</a>
+        <% if (!usuario) { %>
+          <a href="/login" class="text-gray-300 hover:text-neon-blue nav-link-hover px-3 py-2 text-sm font-medium rounded-lg">Entrar</a>
         <% } %>
-    </div>
+      </div>
 
-    <!-- Menu -->
-    <div class="topnav" id="myTopnav">
-        <a href="/catalogo">Catálogo</a>
-        <a href="/cadastro">Cadastre-se</a>
-        <a href="/login">Entrar</a>
+      <div class="flex items-center space-x-6">
+        <div class="hidden sm:block">
+          <input type="text" placeholder="Pesquise seu jogo..." class="search-input-neon bg-gray-700 text-white placeholder-gray-400 p-2.5 rounded-full w-64 text-sm focus:outline-none">
+        </div>
+
+        <div class="hidden lg:flex space-x-4 text-gray-300">
+          <i class="fa-brands fa-xbox text-xl"></i>
+          <i class="fa-brands fa-playstation text-xl"></i>
+          <i class="fa-solid fa-desktop text-xl"></i>
+        </div>
+
+        <% if (usuario) { %>
+          <div class="flex items-center space-x-3">
+            <a href="/usuario" class="relative block">
+              <img src="<%= usuario.icon || 'https://placehold.co/40x40/00FFFF/111827?text=U' %>" alt="<%= usuario.nome %>" class="w-10 h-10 rounded-full border-2 border-neon-blue">
+            </a>
+            <span class="hidden md:block text-white text-sm font-semibold tracking-wide"><%= usuario.nome %></span>
+            <a href="/logout" class="text-sm text-gray-300 hover:text-neon-blue ml-4">Sair</a>
+          </div>
+        <% } else { %>
+          <div class="flex items-center space-x-3">
+            <a href="/login" class="text-gray-300 hover:text-neon-blue">Entrar</a>
+          </div>
+        <% } %>
+
+        <div class="-mr-2 flex md:hidden">
+          <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400">
+            <i id="menu-icon-open" class="fa-solid fa-bars h-6 w-6"></i>
+            <i id="menu-icon-close" class="fa-solid fa-xmark h-6 w-6 hidden"></i>
+          </button>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <div class="md:hidden hidden" id="mobile-menu">
+    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-800 border-t border-gray-700">
+      <input type="text" placeholder="Pesquise seu jogo..." class="search-input-neon bg-gray-700 text-white p-2.5 rounded-lg w-full mb-3 text-sm">
+      <a href="/jogos" class="text-gray-300 hover:bg-gray-700 hover:text-neon-blue block px-3 py-2 rounded-md">Catálogo</a>
+      <a href="/cadastro" class="text-gray-300 hover:bg-gray-700 hover:text-neon-blue block px-3 py-2 rounded-md">Cadastre-se</a>
+      <% if (!usuario) { %>
+        <a href="/login" class="text-gray-300 hover:bg-gray-700 hover:text-neon-blue block px-3 py-2 rounded-md">Entrar</a>
+      <% } else { %>
+        <a href="/usuario" class="text-gray-300 hover:bg-gray-700 hover:text-neon-blue block px-3 py-2 rounded-md">Perfil</a>
+        <a href="/logout" class="text-gray-300 hover:bg-gray-700 hover:text-neon-blue block px-3 py-2 rounded-md">Sair</a>
+      <% } %>
+    </div>
+  </div>
 </nav>
+
+<script>
+  document.getElementById('mobile-menu-button').addEventListener('click', function() {
+    const menu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    const isMenuOpen = menu.classList.toggle('hidden');
+    openIcon.classList.toggle('hidden', !isMenuOpen);
+    closeIcon.classList.toggle('hidden', isMenuOpen);
+    this.setAttribute('aria-expanded', isMenuOpen ? 'true' : 'false');
+  });
+</script>
 
 </body>
 </html>

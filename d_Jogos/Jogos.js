@@ -40,7 +40,7 @@ const Jogo = connection.define('jogos', {
     }
 });
 
-Jogo.sync({ force: false }) // Não recriar a tabela se ela já existir
+Jogo.sync({ force: true }) // Não recriar a tabela se ela já existir
     .then(() => {
         console.log('Tabela "jogos" verificada com sucesso!');
     })

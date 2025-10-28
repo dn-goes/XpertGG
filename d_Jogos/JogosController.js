@@ -2,102 +2,117 @@ const express = require("express");
 const router = express.Router();
 const Jogo = require("./Jogos");
 
-
-
-// Rota para formulário de nova categoria
+// Mostrar formulário para criar novo jogo (admin)
 router.get("/admin/jogos/novo", (req, res) => {
     res.render("admin/jogos/novo");
 });
 
-router.get("/admin/jogos", (req, res) => {
-    res.render("admin/jogos/index");
-});
-
-router.get("/admin/jogos/editar", (req, res) => {
-    res.render("admin/jogos/editar");
-});
-
-
-
-router.get("/jogos", (req, res) => {
-    res.render("/jogos/index");
-});
-
-
-
-// Rota para listagem de categorias
-router.get("/admin/jogos", (req, res) => {
-    Jogo.findAll().then(jogos => {
-        console.log("Jogos encontrados:", jogos);
+// Listar jogos (admin)
+router.get("/admin/jogos", async (req, res) => {
+    try {
+        const jogos = await Jogo.findAll();
         res.render("admin/jogos/index", { jogos });
-    }).catch(err => {
-        console.error("Erro ao buscar categorias:", err);
-        res.redirect("/");
-    });
-});
-
-router.get("/admin/jogos/editar:id", (req, res) => {
-    var id = req.params.id;
-
-    Jogo.findByPk(id).then(jogo => {
-        if(jogo != undefined){
-            res.render("admin/jogos/editar",{jogo: jogo});
-        }else{
-            res.redirect("/admin/jogos");
-        }
-    }).catch(erro => {
-        res.redirect("/admin/jogos");
-    })
-})
-
-
-// Rota para salvar categoria
-router.post("/jogos/save", (req, res) => {
-    const nome = req.body.nome;
-    const email = req.body.email;
-    const senha = req.body.senha;
-    
-    console.log("Jogo recebido:", nome, email);
-
-    if (nome != undefined && nome.trim() !== "", 
-    email != undefined && email.trim() !== "", 
-    senha != undefined && senha.trim() !== "") {
-        Jogo.create({
-            nome: nome,
-            email: email,
-            senha: senha,
-        }).then(jogo => {
-            console.log("Categoria salva:", jogo);
-            res.redirect("/admin/jogos");
-        }).catch(err => {
-            console.error("Erro ao salvar categoria:", err);
-            res.redirect("/admin/jogos/new");
-        });
-    } else {
-        res.redirect("/admin/jogos/new");
+    } catch (error) {
+        console.error("Erro ao buscar jogos:", error);
+        res.redirect("/admin");
     }
 });
 
+// Mostrar formulário de edição (admin)
+router.get("/admin/jogos/editar/:id", async (req, res) => {
+    const id = req.params.id;
+    try {
+        const jogo = await Jogo.findByPk(id);
+        if (jogo) res.render("admin/jogos/editar", { jogo });
+        else res.redirect("/admin/jogos");
+    } catch (error) {
+        console.error("Erro ao buscar jogo:", error);
+        res.redirect("/admin/jogos");
+    }
+});
 
-// Rota para deletar uma categoria
-router.post("/jogos/delete", (req, res) => {
+// Salvar novo jogo (admin)
+router.post("/jogos/save", async (req, res) => {
+    const { nome, descricao, preco, genero, plataformas, desenvolvedor, imagem } = req.body;
+
+    try {
+        if (!nome || nome.trim() === "") return res.redirect("/admin/jogos/novo");
+
+        await Jogo.create({
+            nome,
+            descricao: descricao || "",
+            preco: preco || 0,
+            genero: genero || "",
+            plataformas: plataformas || "",
+            desenvolvedor: desenvolvedor || "",
+            imagem: imagem || null
+        });
+
+        res.redirect("/admin/jogos");
+    } catch (error) {
+        console.error("Erro ao salvar jogo:", error);
+        res.redirect("/admin/jogos/novo");
+    }
+});
+
+// Atualizar jogo (admin)
+router.post("/jogos/update", async (req, res) => {
+    const { id, nome, descricao, preco, genero, plataformas, desenvolvedor, imagem } = req.body;
+
+    try {
+        if (!id) return res.redirect("/admin/jogos");
+
+        await Jogo.update({
+            nome,
+            descricao,
+            preco,
+            genero,
+            plataformas,
+            desenvolvedor,
+            imagem: imagem || null
+        }, { where: { id } });
+
+        res.redirect("/admin/jogos");
+    } catch (error) {
+        console.error("Erro ao atualizar jogo:", error);
+        res.redirect(`/admin/jogos/editar/${id}`);
+    }
+});
+
+// Deletar jogo (admin)
+router.post("/jogos/delete", async (req, res) => {
     const id = req.body.id;
-
-    if (id != undefined && !isNaN(id)) {
-        Jogo.destroy({
-            where: { id: id }
-        }).then(() => {
-            console.log("Categoria deletada, ID:", id);
-            res.redirect("/admin/jogos");
-        }).catch(err => {
-            console.error("Erro ao deletar categoria:", err);
-            res.redirect("/admin/jogos");
-        });
-    } else {
+    try {
+        if (!id || isNaN(id)) return res.redirect("/admin/jogos");
+        await Jogo.destroy({ where: { id } });
+        res.redirect("/admin/jogos");
+    } catch (error) {
+        console.error("Erro ao deletar jogo:", error);
         res.redirect("/admin/jogos");
     }
 });
 
+// Rotas públicas
+router.get("/jogos", async (req, res) => {
+    try {
+        const jogos = await Jogo.findAll();
+        res.render("catalogo", { jogos });
+    } catch (error) {
+        console.error("Erro ao buscar jogos:", error);
+        res.redirect("/");
+    }
+});
 
+router.get("/jogo/:id", async (req, res) => {
+    const id = req.params.id;
+    try {
+        const jogo = await Jogo.findByPk(id);
+        if (jogo) res.render("jogo", { jogo });
+        else res.redirect("/jogos");
+    } catch (error) {
+        console.error("Erro ao buscar jogo:", error);
+        res.redirect("/jogos");
+    }
+});
 
 module.exports = router;
